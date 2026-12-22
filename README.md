@@ -1,21 +1,58 @@
-# Kuycon Control 1.3.1
+# Kuycon Control
 
-适用于 Kuycon P27D 的非官方 Mac 菜单栏工具。通过视频线读取和调整显示器，通过 macOS 切换显示模式。日常运行不需要联网或手机。
+## [⬇ 下载 Mac 安装包（DMG · v1.3.1 · 2.9 MB）](https://github.com/intoaiworld/Kuycon-Control/releases/download/v1.3.1/Kuycon-Control-1.3.1-arm64.dmg)
 
-仅在 Apple 芯片 Mac 和一台 Kuycon P27D 上实测。需要 macOS 14 或更高版本。其他型号或固件版本尚未验证。
+**Apple 芯片 Mac · macOS 14 或更高版本 · Kuycon P27D**
+
+[安装步骤](#安装步骤) · [首次打开被拦截](#首次打开被拦截) · [版本说明](https://github.com/intoaiworld/Kuycon-Control/releases/tag/v1.3.1) · [SHA-256 校验文件](https://github.com/intoaiworld/Kuycon-Control/releases/download/v1.3.1/Kuycon-Control-1.3.1-arm64.dmg.sha256)
+
+在 Mac 菜单栏调节外接显示器的亮度、对比度和色温，切换显示模式，或设置白天和夜间的自动亮度。日常使用无需联网或手机。
+
+这是非官方工具，仅在一台 Kuycon P27D 上实测。其他型号和固件版本尚未验证。
+
+## 安装步骤
+
+使用 DMG 安装无需 Xcode。若正在运行旧版，请先退出。若从本地测试版升级，请先关闭旧版的「登录时启动」，安装后再按需开启。
+
+1. [下载 DMG](https://github.com/intoaiworld/Kuycon-Control/releases/download/v1.3.1/Kuycon-Control-1.3.1-arm64.dmg)，双击打开 `Kuycon-Control-1.3.1-arm64.dmg`。
+2. 将左侧的 **Kuycon Control** 拖到右侧的 **Applications（应用程序）** 文件夹。
+3. 等待复制完成，在访达侧边栏推出安装磁盘。
+4. 从「应用程序」打开 **Kuycon Control**。启动时不会弹窗，点屏幕右上方菜单栏里**带 K 的显示器图标**即可调节。
+
+## 首次打开被拦截
+
+这个版本仅使用本地签名，未使用 Apple 开发者 ID 签名，也未经过苹果公证。若 macOS 提示无法验证开发者或无法确认应用是否包含恶意软件，请先确认安装包来自本项目的 GitHub 发布页，且文件未被篡改。
+
+> **如果系统明确提示应用已损坏、包含恶意软件或会损坏电脑，请停止安装，不要继续放行。**
+
+确认来源可信后，可以只为这一个应用允许打开。
+
+1. 在「应用程序」中双击 **Kuycon Control**。出现验证提示后，关闭提示框。
+2. 打开苹果菜单  →「系统设置」→「隐私与安全性」，向下滚动到「安全性」。
+3. 找到 **Kuycon Control** 旁的「仍要打开」，点按后按系统提示验证身份。
+4. 再次出现确认框时点「打开」，然后在菜单栏找到 **K** 图标。
+
+看不到「仍要打开」时，先重新尝试打开应用，再立即返回「隐私与安全性」。如果 Mac 由公司或学校管理，请联系管理员。无需关闭系统安全保护。详见 [Apple 官方安全打开指南](https://support.apple.com/zh-cn/102445)。
+
+<details>
+<summary>可选：核对安装包的 SHA-256 校验值</summary>
+
+如果文件保存在默认的「下载」文件夹，在「终端」运行以下命令。
+
+```sh
+shasum -a 256 ~/Downloads/Kuycon-Control-1.3.1-arm64.dmg
+```
+
+输出开头应为 `e2760fc4ffe61b287a0eb16745b3a060c433c2d5e2bfca78d50a586592ee3521`。若不一致，请停止安装。
+
+</details>
+
+## 界面预览
 
 <p>
   <img src="docs/picture.png" alt="画面调节" width="340">
   <img src="docs/automatic.png" alt="自动亮度与登录启动" width="340">
 </p>
-
-## 从源码安装
-
-1. 安装 Xcode，首次打开后完成组件安装。
-2. 下载本仓库源码并解压，在项目目录运行 `./Scripts/build.sh`。
-3. 把 `.build/DD/Build/Products/Release/Kuycon Control.app` 复制到「应用程序」文件夹，打开后点击菜单栏的 K 图标。
-
-请避免同时运行两个版本。若之前使用过本地测试版，请先关闭旧版的登录启动并退出，换用公开版后再开启登录启动。
 
 ## 打开与收起
 
@@ -60,6 +97,12 @@
 仅控制一台可识别的 P27D。显示器没有报告唯一序列号，连接多台同款时应用会停止控制。镜像显示时不开放显示模式试用。连接失败时请检查显示器输入源、视频线并尝试直连后刷新。批量应用时逐项核对，如果中途断开，已生效的部分参数可能保留，重连后请核对。
 
 预设和计划分别存放在 `~/Library/Application Support/Kuycon Control/` 中的 `P27D.json` 与 `Schedule.json`。如果文件损坏，应用会保留原文件并停用相关保存操作。
+
+## 从源码安装
+
+1. 安装 Xcode，首次打开后完成组件安装。
+2. 下载本仓库源码并解压，在项目目录运行 `./Scripts/build.sh`。
+3. 把 `.build/DD/Build/Products/Release/Kuycon Control.app` 复制到「应用程序」文件夹，打开后点击菜单栏的 K 图标。
 
 ## 构建与验证
 
