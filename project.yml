@@ -1,0 +1,31 @@
+name: Kuycon Control
+options:
+  deploymentTarget:
+    macOS: "14.0"
+  developmentLanguage: zh-Hans
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    ARCHS: arm64
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    ENABLE_APP_SANDBOX: NO
+    ENABLE_HARDENED_RUNTIME: YES
+    SWIFT_OBJC_BRIDGING_HEADER: Sources/DDC.h
+    GENERATE_INFOPLIST_FILE: NO
+    INFOPLIST_FILE: Resources/Info.plist
+targets:
+  Kuycon Control:
+    type: application
+    platform: macOS
+    sources:
+      - Sources
+      - path: Resources
+        excludes: [Info.plist]
+    dependencies:
+      - sdk: IOKit.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.intoaiworld.KuyconControl
+        PRODUCT_NAME: Kuycon Control
+    scheme: {}
